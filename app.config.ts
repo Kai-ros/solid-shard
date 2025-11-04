@@ -1,8 +1,22 @@
 import { defineConfig } from "@solidjs/start/config";
 
-// TODO: SolidStart's routing is not working with web-fragments
 export default defineConfig({
   server: {
-    baseURL: "/__wf/placeholder/solid-shard/"
+    output: {
+      dir: "dist",
+      publicDir: "dist/public",
+    },
+    publicAssets: [
+      {
+        dir: "dist/public/__wf/placeholder/tanstack-start-shard",
+        baseURL: "/__wf/placeholder/tanstack-start-shard/",
+      },
+    ],
+  },
+  vite: {
+    build: {
+      minify: false,
+      assetsDir: "/__wf/placeholder/solid-shard/",
+    },
   },
 });
